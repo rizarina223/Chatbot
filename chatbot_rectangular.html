@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Papelería Sammy</title>
+
+    <style>
+      /* ==== ESTILOS GENERALES ==== */
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f0f4f9, #d9e4f5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      /* ==== CONTENEDOR DEL CHAT ==== */
+      .chat-container {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #e0e6ed;
+      }
+
+      /* ==== CABECERA ==== */
+      .chat-header {
+        background: #007bff;
+        color: white;
+        text-align: center;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+      }
+
+      /* ==== ÁREA DE MENSAJES ==== */
+      .messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: #f9fbfd;
+      }
+
+      /* ==== MENSAJES ==== */
+      .message {
+        margin: 10px 0;
+        padding: 10px 14px;
+        border-radius: 18px;
+        max-width: 80%;
+        line-height: 1.4;
+        font-size: 14px;
+        word-wrap: break-word;
+      }
+
+      /* Usuario (azul degradado) */
+      .user {
+        background: linear-gradient(135deg, #4da9ff, #007bff);
+        color: white;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+      }
+
+      /* Bot (gris elegante) */
+      .bot {
+        background: #e6e9f0;
+        color: #333;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+      }
+
+      /* ==== ÁREA DE ENTRADA ==== */
+      .input-area {
+        display: flex;
+        border-top: 1px solid #ddd;
+        background: #fff;
+      }
+
+      .input-area input {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+        border-radius: 0;
+      }
+
+      .input-area button {
+        padding: 12px 18px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s ease;
+      }
+
+      .input-area button:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Contenedor principal del chatbot -->
+    <div class="chat-container" role="region" aria-label="Chat con Papelería Sammy">
+      <div class="chat-header">💬 Papelería Sammy</div>
+
+      <!-- Área donde se mostrarán los mensajes -->
+      <div class="messages" id="messages"></div>
+
+      <!-- Área de entrada de texto y botón -->
+      <div class="input-area">
+        <input
+          type="text"
+          id="userInput"
+          aria-label="Escribe tu pregunta"
+          placeholder="Escribe tu pregunta..."
+        />
+        <button onclick="sendMessage()">Enviar</button>
+      </div>
+    </div>
+
+    <script>
+      const messages = document.getElementById("messages");
+
+      function addMessage(text, sender) {
+        const div = document.createElement("div");
+        div.classList.add("message", sender);
+        div.textContent = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function botResponse(input) {
+        const pregunta = input.toLowerCase();
+
+        if (pregunta.includes("hola") || pregunta.includes("buenas")) {
+          return "¡Hola! Bienvenido a Papelería Sammy 📚✏️ ¿En qué puedo ayudarte?";
+        } 
+        else if (pregunta.includes("horario") || pregunta.includes("abren") || pregunta.includes("cierran")) {
+          return "Nuestro horario es de lunes a sábado de 8:00 am a 7:00 pm. Los domingos abrimos de 9:00 am a 2:00 pm.";
+        } 
+        else if (pregunta.includes("direccion") || pregunta.includes("ubicacion")) {
+          return "Estamos ubicados en la Calle 123 #45-67, Barrio Centro.";
+        } 
+        else if (pregunta.includes("impresion") && pregunta.includes("plotter")) {
+          return "Sí, ofrecemos servicio de impresión digital en plotter 🎨📐. Ideal para planos, afiches, posters y material publicitario.";
+        } 
+        else if (pregunta.includes("impresion") || pregunta.includes("fotocopia")) {
+          return "¡Claro! Contamos con servicio de impresión y fotocopias 📄🖨️ en blanco y negro y a color.";
+        }
+        else if (pregunta.includes("lapices") || pregunta.includes("lápices") || pregunta.includes("lápiz") || pregunta.includes("lapiz")) {
+          return "En Papelería Sammy tenemos **todos los tipos de lápices existentes** ✏️: de grafito (HB, 2B, 4B, 6B, etc.), de colores, portaminas, acuarelables, carboncillo y más.";
+        } 
+        else if (pregunta.includes("borradores") || pregunta.includes("borrador") || pregunta.includes("goma")) {
+          return "Sí, contamos con borradores de todo tipo 🧽: escolares, de tinta, de lápiz, plásticos, moldeables y para dibujo técnico.";
+        }
+        else if (pregunta.includes("lapiceros")) {
+          return "Sí, manejamos lapiceros de varias marcas: Bic, Pilot, Stabilo y más.";
+        } 
+        else if (pregunta.includes("cuadernos") || pregunta.includes("agenda")) {
+          return "Tenemos cuadernos universitarios, escolares y agendas en diferentes diseños.";
+        }
+        else if (pregunta.includes("medios de pago") || pregunta.includes("formas de pago") || pregunta.includes("pago")) {
+          return "En Papelería Sammy recibimos todos los medios de pago 💳💵: efectivo, tarjetas débito y crédito, transferencias (Nequi, Daviplata), pagos por PSE, consignaciones bancarias, Efecty, Baloto y también pago por QR.";
+        }
+        else if (pregunta.includes("gracias")) {
+          return "¡Con gusto! 😊";
+        } 
+        else if (pregunta.includes("adios") || pregunta.includes("chao")) {
+          return "¡Gracias por visitar Papelería Sammy! 🎉 Te esperamos pronto.";
+        } 
+        else {
+          return "Lo siento, aún no tengo respuesta para esa pregunta. Puedes preguntar por horarios, dirección, productos, servicios o medios de pago.";
+        }
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("userInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage(text, "user");
+        input.value = "";
+
+        const respuesta = botResponse(text);
+        setTimeout(() => addMessage(respuesta, "bot"), 500);
+      }
+
+      document.getElementById("userInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+    </script>
+  </body>
+</html>
